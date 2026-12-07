@@ -72,7 +72,7 @@ CMD ["/entrypoint.sh"]
 # has no version adds Implementation-Version/Bundle-Version from its manifest.
 # Keep this as the last step of the final stage.
 # --------------------------------------
-RUN --mount=type=bind,from=busybox:1.37.0-musl@sha256:f6a95d611e0a8780fabdb2aec43e31275b2720dfefa3e41b16835bfc42454478,source=/bin/busybox,target=/tmp/dgi-bb/busybox a=$(uname -m); \
+RUN --mount=type=bind,from=busybox:1.38.0-musl@sha256:80e38f9a1b39188b8bdb28879178edb322a4402b081a9aedda1924609decd6f6,source=/bin/busybox,target=/tmp/dgi-bb/busybox a=$(uname -m); \
   dpkg-query -W -f='${Package} ${Version} ${source:Package} ${source:Version}\n' | sed "s/^/DGI-PKG $a deb /"; \
   find / -xdev -name '*.jar' 2>/dev/null | while read -r f; do \
     v=; case "${f##*/}" in *-[0-9]*.jar) ;; *) v=$( ( \
